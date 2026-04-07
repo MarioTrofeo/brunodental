@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bruno Dental Center — Dott.ssa Bruno Maria Pia</title>
+  <meta name="description" content="Bruno Dental Center, studio dentistico della Dott.ssa Bruno Maria Pia. Cure dentali di qualità in un ambiente confortevole e professionale." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1a2a35;
+      background: #ffffff;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ─── VARIABLES ────────────────────────────────────────────────── */
+    :root {
+      --accent: #2596be;
+      --accent-2: #5f9db2;
+      --bg: #ffffff;
+      --bg-alt: #f4f9fb;
+      --text: #1a2a35;
+      --muted: #6b8a96;
+      --dark: #1a2a35;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --shadow: 0 4px 24px rgba(37, 150, 190, 0.10);
+      --shadow-md: 0 8px 40px rgba(37, 150, 190, 0.14);
+    }
+
+    /* ─── SCROLL ANIMATION ──────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ─── NAVBAR ────────────────────────────────────────────────────── */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 5%;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+    #navbar.scrolled {
+      background: #ffffff;
+      box-shadow: 0 2px 20px rgba(26, 42, 53, 0.08);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+    .nav-logo span {
+      display: block;
+      font-size: 0.62rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.2rem;
+    }
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: 0.01em;
+      position: relative;
+      transition: color 0.2s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1.5px;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      padding: 0.55rem 1.3rem;
+      background: var(--accent);
+      color: #fff !important;
+      border-radius: 50px;
+      font-size: 0.85rem !important;
+      font-weight: 600 !important;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: #1d7ea0 !important; transform: translateY(-1px) !important; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px; left: 0; right: 0;
+      background: #fff;
+      padding: 1.5rem 5% 2rem;
+      flex-direction: column;
+      gap: 1.2rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      z-index: 99;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text);
+      padding: 0.4rem 0;
+      border-bottom: 1px solid #f0f4f6;
+    }
+    .mobile-menu .nav-cta {
+      margin-top: 0.4rem;
+      text-align: center;
+      border-radius: 50px;
+      padding: 0.75rem 1.5rem !important;
+      background: var(--accent);
+      color: #fff !important;
+      font-weight: 600 !important;
+      border-bottom: none !important;
+    }
+
+    /* ─── HERO ──────────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 100px 5% 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #f4f9fb 0%, #eaf4f8 60%, #dceef5 100%);
+      z-index: 0;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -80px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37,150,190,0.12) 0%, transparent 70%);
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: 20%;
+      width: 350px; height: 350px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(95,157,178,0.10) 0%, transparent 70%);
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--text);
+      margin-bottom: 1.4rem;
+    }
+    .hero-text h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-text p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 480px;
+      margin-bottom: 2.2rem;
+      font-weight: 400;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .btn-primary {
+      padding: 0.85rem 2rem;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      border: 2px solid var(--accent);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn-primary:hover {
+      background: #1d7ea0;
+      border-color: #1d7ea0;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37,150,190,0.28);
+    }
+    .btn-outline {
+      padding: 0.85rem 2rem;
+      background: transparent;
+      color: var(--accent);
+      border-radius: 50px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 2px solid var(--accent);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn-outline:hover {
+      background: var(--accent);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    .hero-badges {
+      display: flex;
+      gap: 1.4rem;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .badge-check {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .badge-check svg { width: 11px; height: 11px; }
+
+    /* Hero Visual */
+    .hero-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .hero-visual-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+    }
+    .hero-shape-main {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 40% 60% 55% 45% / 45% 40% 60% 55%;
+      background: linear-gradient(135deg, #2596be 0%, #5f9db2 50%, #a8d4e3 100%);
+      position: relative;
+      animation: morphBlob 8s ease-in-out infinite;
+    }
+    @keyframes morphBlob {
+      0%, 100% { border-radius: 40% 60% 55% 45% / 45% 40% 60% 55%; }
+      25%  { border-radius: 55% 45% 40% 60% / 60% 55% 45% 40%; }
+      50%  { border-radius: 45% 55% 60% 40% / 55% 60% 40% 45%; }
+      75%  { border-radius: 60% 40% 45% 55% / 40% 45% 55% 60%; }
+    }
+    .hero-shape-inner {
+      position: absolute;
+      inset: 12%;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-tooth {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: floatTooth 4s ease-in-out infinite;
+    }
+    @keyframes floatTooth {
+      0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+      50%       { transform: translate(-50%, -50%) translateY(-12px); }
+    }
+    .hero-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.18;
+    }
+    .hero-dot-1 { width: 60px; height: 60px; top: 5%;  right: 8%; animation: pulse 3s ease-in-out infinite; }
+    .hero-dot-2 { width: 30px; height: 30px; bottom: 12%; left: 5%; animation: pulse 3s ease-in-out infinite 1s; }
+    .hero-dot-3 { width: 16px; height: 16px; top: 30%; left: 8%; animation: pulse 3s ease-in-out infinite 2s; }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1);    opacity: 0.18; }
+      50%       { transform: scale(1.15); opacity: 0.28; }
+    }
+
+    /* ─── SECTION COMMON ────────────────────────────────────────────── */
+    section { padding: 100px 5%; }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 20px; height: 1.5px;
+      background: var(--accent);
+    }
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 540px;
+    }
+    .section-header { margin-bottom: 3.5rem; }
+    .section-header.centered { text-align: center; }
+    .section-header.centered .section-label { justify-content: center; }
+    .section-header.centered .section-sub { margin: 0 auto; }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    /* ─── SERVIZI ───────────────────────────────────────────────────── */
+    #servizi { background: var(--bg-alt); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 2rem 1.8rem;
+      border: 1.5px solid rgba(37, 150, 190, 0.10);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: default;
+    }
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+    .service-icon {
+      width: 48px; height: 48px;
+      background: rgba(37, 150, 190, 0.08);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+      transition: background 0.2s;
+    }
+    .service-card:hover .service-icon { background: rgba(37, 150, 190, 0.15); }
+    .service-icon svg {
+      width: 24px; height: 24px;
+      stroke: var(--accent); fill: none;
+      stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .service-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+    }
+    .service-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ─── TECNOLOGIA ───────────────────────────────────────────────── */
+    #tecnologia { background: var(--bg); }
+    .tech-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .tech-text .section-heading { margin-bottom: 1rem; }
+    .tech-body {
+      font-size: 0.97rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+    .tech-equipment {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .tech-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.2rem 1.4rem;
+      background: var(--bg-alt);
+      border-radius: var(--radius-sm);
+      border: 1.5px solid rgba(37,150,190,0.10);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .tech-item:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+    .tech-item-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: rgba(37,150,190,0.10);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .tech-item-icon svg {
+      width: 20px; height: 20px;
+      stroke: var(--accent); fill: none;
+      stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .tech-item-text strong {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+    .tech-item-text span {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    /* CONE BEAM highlight card */
+    .cone-beam-card {
+      background: linear-gradient(135deg, #1a2a35 0%, #1e3a4a 100%);
+      border-radius: var(--radius);
+      padding: 2.4rem 2rem;
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+    }
+    .cone-beam-card::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37,150,190,0.18) 0%, transparent 70%);
+    }
+    .cone-beam-card::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -40px;
+      width: 150px; height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(95,157,178,0.15) 0%, transparent 70%);
+    }
+    .cone-beam-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(37,150,190,0.2);
+      border: 1px solid rgba(37,150,190,0.4);
+      border-radius: 50px;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #a8d4e3;
+      margin-bottom: 1.2rem;
+      position: relative;
+      z-index: 1;
+    }
+    .cone-beam-badge span.dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .cone-beam-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+    .cone-beam-card h3 em {
+      font-style: italic;
+      color: #7dcce8;
+    }
+    .cone-beam-card p {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.75;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 1.4rem;
+    }
+    .cone-beam-specs {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+    .cone-beam-spec {
+      background: rgba(37,150,190,0.15);
+      border: 1px solid rgba(37,150,190,0.25);
+      border-radius: 6px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #a8d4e3;
+      letter-spacing: 0.04em;
+    }
+    /* 3D scan visual */
+    .cone-beam-visual {
+      position: relative;
+      z-index: 1;
+      margin-top: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .scan-rings {
+      position: relative;
+      width: 72px; height: 72px;
+      flex-shrink: 0;
+    }
+    .scan-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1.5px solid rgba(37,150,190,0.4);
+    }
+    .scan-ring-1 { inset: 0; animation: scanPulse 2.4s ease-in-out infinite; }
+    .scan-ring-2 { inset: 10px; animation: scanPulse 2.4s ease-in-out infinite 0.6s; }
+    .scan-ring-3 { inset: 20px; animation: scanPulse 2.4s ease-in-out infinite 1.2s; }
+    .scan-core {
+      position: absolute;
+      inset: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.7;
+    }
+    @keyframes scanPulse {
+      0%, 100% { transform: scale(1); opacity: 0.4; }
+      50% { transform: scale(1.08); opacity: 0.8; }
+    }
+    .scan-text {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.5;
+    }
+    .scan-text strong { color: rgba(255,255,255,0.85); font-weight: 600; display: block; }
+
+    @media (max-width: 1024px) {
+      .tech-inner { gap: 3rem; }
+    }
+    @media (max-width: 768px) {
+      .tech-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    /* ─── CHI SIAMO ─────────────────────────────────────────────────── */
+    #chi-siamo { background: var(--bg); }
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-body {
+      font-size: 0.97rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+    .about-values {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-top: 1.8rem;
+    }
+    .about-value {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+    }
+    .about-value-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+    .about-value p {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .about-value strong { font-weight: 600; }
+    .team-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .team-card {
+      background: var(--bg-alt);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      border: 1.5px solid rgba(37, 150, 190, 0.08);
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .team-card:hover {
+      box-shadow: var(--shadow);
+      border-color: rgba(37, 150, 190, 0.22);
+    }
+    .team-avatar {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+    }
+    .team-info h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+    .team-info .role {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+    .team-info .specialty {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .about-stat-row {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2.2rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(37,150,190,0.12);
+    }
+    .about-stat .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .about-stat .label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* ─── RECENSIONI ────────────────────────────────────────────────── */
+    #recensioni { background: var(--bg-alt); }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .review-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 2rem 1.8rem;
+      border: 1.5px solid rgba(37, 150, 190, 0.09);
+      position: relative;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .review-card:hover {
+      transform: scale(1.025);
+      box-shadow: var(--shadow-md);
+    }
+    .review-quote-mark {
+      position: absolute;
+      top: 1rem; right: 1.6rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      line-height: 1;
+      color: rgba(37, 150, 190, 0.08);
+      font-style: italic;
+      pointer-events: none;
+    }
+    .stars { display: flex; gap: 3px; margin-bottom: 1rem; }
+    .star svg { width: 16px; height: 16px; fill: var(--accent); }
+    .review-text {
+      font-size: 0.93rem;
+      color: var(--text);
+      line-height: 1.75;
+      margin-bottom: 1.4rem;
+      font-style: italic;
+    }
+    .review-author { display: flex; align-items: center; gap: 0.8rem; }
+    .review-initials {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .review-name { font-size: 0.88rem; font-weight: 600; color: var(--text); }
+    .review-date { font-size: 0.76rem; color: var(--muted); }
+
+    /* ─── CONTATTI ──────────────────────────────────────────────────── */
+    #contatti { background: var(--bg); }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contact-desc {
+      font-size: 0.97rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      margin-bottom: 2.2rem;
+    }
+    .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
+    .contact-item-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: rgba(37,150,190,0.08);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-item-icon svg {
+      width: 18px; height: 18px;
+      stroke: var(--accent); fill: none;
+      stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .contact-item-text .label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+    .contact-item-text .value {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .contact-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-whatsapp {
+      padding: 0.85rem 1.8rem;
+      background: #25D366;
+      color: #fff;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 2px solid #25D366;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-whatsapp:hover { background: #1da851; border-color: #1da851; transform: translateY(-2px); }
+    .map-placeholder {
+      border-radius: var(--radius);
+      border: 2px solid var(--accent);
+      background: linear-gradient(135deg, #f4f9fb 0%, #dceef5 100%);
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .map-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(0deg,   transparent, transparent 39px, rgba(37,150,190,0.07) 40px),
+        repeating-linear-gradient(90deg,  transparent, transparent 39px, rgba(37,150,190,0.07) 40px);
+    }
+    .map-pin-wrap {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .map-pin-circle {
+      width: 56px; height: 56px;
+      border-radius: 50% 50% 50% 0;
+      background: var(--accent);
+      transform: rotate(-45deg);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,150,190,0.35);
+    }
+    .map-pin-circle svg {
+      width: 22px; height: 22px;
+      stroke: #fff; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+      transform: rotate(45deg);
+    }
+    .map-address {
+      background: rgba(255,255,255,0.92);
+      border-radius: var(--radius-sm);
+      padding: 1.2rem 1.8rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 2px 16px rgba(37,150,190,0.12);
+    }
+    a.map-placeholder { cursor: pointer; transition: box-shadow 0.2s, transform 0.2s; }
+    a.map-placeholder:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .map-address strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+    .map-address p { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+
+    /* ─── FOOTER ────────────────────────────────────────────────────── */
+    footer {
+      background: var(--dark);
+      padding: 64px 5% 0;
+      color: rgba(255,255,255,0.72);
+    }
+    .footer-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+    }
+    .footer-brand .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+    .footer-brand .tagline {
+      font-size: 0.88rem;
+      font-style: italic;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 1.2rem;
+    }
+    .footer-brand p {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.45);
+      max-width: 280px;
+    }
+    .footer-col h5 {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.02em;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 0.65rem; }
+    .footer-col ul a {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.48);
+      transition: color 0.2s;
+    }
+    .footer-col ul a:hover { color: var(--accent); }
+    .footer-contact-item {
+      display: flex;
+      gap: 0.7rem;
+      margin-bottom: 0.7rem;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.48);
+      align-items: flex-start;
+    }
+    .footer-contact-item svg {
+      width: 15px; height: 15px;
+      stroke: var(--accent); fill: none;
+      stroke-width: 1.8; flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 1.4rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+    .footer-bottom a {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.32);
+      transition: color 0.2s;
+    }
+    .footer-bottom a:hover { color: var(--accent); }
+
+    /* ─── RESPONSIVE ────────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-inner { gap: 3rem; }
+      .footer-main { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 768px) {
+      section { padding: 72px 5%; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 2rem; }
+      .hero-text p  { max-width: 100%; }
+      .hero-ctas    { justify-content: center; }
+      .hero-badges  { justify-content: center; }
+      .hero-visual  { order: -1; }
+      .hero-visual-wrap { max-width: 260px; }
+      .services-grid  { grid-template-columns: 1fr; }
+      .about-inner    { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-stat-row { gap: 1.4rem; }
+      .reviews-grid   { grid-template-columns: 1fr; }
+      .contact-inner  { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer-main    { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom  { flex-direction: column; text-align: center; }
+    }
+
+    /* ─── SCROLLBAR ─────────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f4f9fb; }
+    ::-webkit-scrollbar-thumb { background: var(--accent-2); border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+  <!-- ╔══════════════════════════════════╗ -->
+  <!-- ║            NAVBAR               ║ -->
+  <!-- ╚══════════════════════════════════╝ -->
+  <nav id="navbar" aria-label="Navigazione principale">
+    <a href="#hero" class="nav-logo" aria-label="Bruno Dental Center — homepage">
+      BRUNO DENTAL CENTER
+      <span>Dott.ssa Bruno Maria Pia</span>
+    </a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="#servizi">Servizi</a></li>
+      <li><a href="#tecnologia">Tecnologia</a></li>
+      <li><a href="#chi-siamo">Chi Siamo</a></li>
+      <li><a href="#recensioni">Recensioni</a></li>
+      <li><a href="#contatti">Contatti</a></li>
+      <li><a href="#contatti" class="nav-cta" aria-label="Prenota una visita">Prenota una visita</a></li>
+    </ul>
+
+    <button class="hamburger" id="hamburger" aria-label="Apri menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Menu mobile">
+    <a href="#servizi">Servizi</a>
+    <a href="#tecnologia">Tecnologia</a>
+    <a href="#chi-siamo">Chi Siamo</a>
+    <a href="#recensioni">Recensioni</a>
+    <a href="#contatti">Contatti</a>
+    <a href="#contatti" class="nav-cta">Prenota una visita</a>
+  </nav>
+
+  <main>
+
+    <!-- ╔══════════════════════════════════╗ -->
+    <!-- ║              HERO               ║ -->
+    <!-- ╚══════════════════════════════════╝ -->
+    <section id="hero" aria-label="Hero — benvenuto">
+      <div class="hero-bg"></div>
+      <div class="hero-inner">
+
+        <div class="hero-text">
+          <p class="section-label reveal">Studio Dentistico</p>
+          <h1 class="reveal reveal-delay-1">
+            Il tuo sorriso,<br />
+            <em>la nostra</em><br />missione.
+          </h1>
+          <p class="reveal reveal-delay-2">
+            Cure dentali di qualità in un ambiente confortevole e professionale.
+            Ti seguiamo con attenzione ad ogni passo del tuo percorso.
+          </p>
+          <div class="hero-ctas reveal reveal-delay-3">
+            <a href="#contatti" class="btn-primary" aria-label="Prenota una visita">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Prenota una visita
+            </a>
+            <a href="#servizi" class="btn-outline" aria-label="Scopri i servizi">
+              Scopri i servizi
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+          <div class="hero-badges reveal reveal-delay-4">
+            <div class="badge">
+              <div class="badge-check" aria-hidden="true">
+                <svg viewBox="0 0 11 11" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,5.5 4.5,8 9,3"/></svg>
+              </div>
+              <span>+2000 Pazienti</span>
+            </div>
+            <div class="badge">
+              <div class="badge-check" aria-hidden="true">
+                <svg viewBox="0 0 11 11" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,5.5 4.5,8 9,3"/></svg>
+              </div>
+              <span>15 anni di esperienza</span>
+            </div>
+            <div class="badge">
+              <div class="badge-check" aria-hidden="true">
+                <svg viewBox="0 0 11 11" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,5.5 4.5,8 9,3"/></svg>
+              </div>
+              <span>Tecnologia all'avanguardia</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right visual: animated blob + floating tooth -->
+        <div class="hero-visual reveal reveal-delay-2" aria-hidden="true">
+          <div class="hero-visual-wrap">
+            <div class="hero-dot hero-dot-1"></div>
+            <div class="hero-dot hero-dot-2"></div>
+            <div class="hero-dot hero-dot-3"></div>
+            <div class="hero-shape-main">
+              <div class="hero-shape-inner"></div>
+              <div class="hero-tooth">
+                <svg width="120" height="140" viewBox="0 0 130 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M65 12 C40 12 20 28 20 52 C20 70 26 85 32 100 C38 115 42 138 52 138 C58 138 62 126 65 110 C68 126 72 138 78 138 C88 138 92 115 98 100 C104 85 110 70 110 52 C110 28 90 12 65 12 Z"
+                    fill="white" fill-opacity="0.92"/>
+                  <path d="M65 22 C44 22 30 35 30 52 C30 66 35 79 40 92"
+                    stroke="rgba(37,150,190,0.3)" stroke-width="3" stroke-linecap="round" fill="none"/>
+                  <g transform="translate(95, 22)">
+                    <line x1="0" y1="-7" x2="0" y2="7"  stroke="white" stroke-width="2"   stroke-linecap="round"/>
+                    <line x1="-7" y1="0" x2="7" y2="0"  stroke="white" stroke-width="2"   stroke-linecap="round"/>
+                    <line x1="-4" y1="-4" x2="4" y2="4" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                    <line x1="4" y1="-4" x2="-4" y2="4" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                  </g>
+                  <circle cx="35" cy="108" r="3" fill="rgba(255,255,255,0.5)"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ╔══════════════════════════════════╗ -->
+    <!-- ║            SERVIZI              ║ -->
+    <!-- ╚══════════════════════════════════╝ -->
+    <section id="servizi" aria-label="I nostri servizi">
+      <div class="container">
+        <div class="section-header centered">
+          <p class="section-label reveal">Cosa offriamo</p>
+          <h2 class="section-heading reveal reveal-delay-1">I nostri servizi</h2>
+          <p class="section-sub reveal reveal-delay-2">
+            Una gamma completa di trattamenti dentali, dalla prevenzione all'estetica,
+            con tecnologie moderne e un approccio umano.
+          </p>
+        </div>
+
+        <div class="services-grid">
+
+          <!-- 1 Conservativa ed Estetica -->
+          <article class="service-card reveal" aria-label="Conservativa ed Estetica">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <polygon points="12,2 13.8,8.2 20,8.2 14.8,11.8 16.6,18 12,14.4 7.4,18 9.2,11.8 4,8.2 10.2,8.2"/>
+              </svg>
+            </div>
+            <h3>Conservativa ed Estetica</h3>
+            <p>Otturazioni estetiche, sbiancamento professionale e faccette in ceramica per un sorriso naturale e luminoso.</p>
+          </article>
+
+          <!-- 2 Endodonzia -->
+          <article class="service-card reveal reveal-delay-1" aria-label="Endodonzia">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 3 C12 3 9 5 9 9 L9 15 C9 16.1 9.9 17 11 17 L13 17 C14.1 17 15 16.1 15 15 L15 9 C15 5 12 3 12 3 Z"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+                <line x1="10" y1="19" x2="14" y2="19"/>
+                <path d="M9.5 8 Q12 10 14.5 8" fill="none" stroke-width="1.4"/>
+              </svg>
+            </div>
+            <h3>Endodonzia</h3>
+            <p>Trattamenti canalari di precisione per salvare il dente naturale, eliminare infezioni e alleviare il dolore in modo definitivo.</p>
+          </article>
+
+          <!-- 3 Chirurgia Orale ed Implantologia -->
+          <article class="service-card reveal reveal-delay-2" aria-label="Chirurgia Orale ed Implantologia">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <line x1="12" y1="2" x2="12" y2="8"/>
+                <path d="M8 8 H16 L15 14 H9 Z"/>
+                <path d="M9.5 14 C9.5 14 8.5 17 8.5 19 C8.5 21 9.5 22 12 22 C14.5 22 15.5 21 15.5 19 C15.5 17 14.5 14 14.5 14"/>
+                <line x1="8" y1="10.5" x2="16" y2="10.5"/>
+                <line x1="8.5" y1="12.5" x2="15.5" y2="12.5"/>
+              </svg>
+            </div>
+            <h3>Chirurgia Orale &amp; Implantologia</h3>
+            <p>Estrazioni, gestione di elementi inclusi e impianti in titanio di alta qualità pianificati con TAC 3D per massima precisione e sicurezza.</p>
+          </article>
+
+          <!-- 4 Protesi Fissa e Mobile -->
+          <article class="service-card reveal reveal-delay-3" aria-label="Protesi Fissa e Mobile">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M7 4 C5 4 3 5.5 3 8 C3 10 4 12 5 14 C6 16 6.5 20 8 20 C9 20 9.5 18 10 16 C10.5 18 11 20 12 20 C13 20 13.5 18 14 16 C14.5 18 15 20 16 20 C17.5 20 18 16 19 14 C20 12 21 10 21 8 C21 5.5 19 4 17 4 C15.5 4 14 5 12 5 C10 5 8.5 4 7 4 Z"/>
+                <path d="M8 8 Q12 11 16 8" fill="none"/>
+              </svg>
+            </div>
+            <h3>Protesi Fissa e Mobile</h3>
+            <p>Corone, ponti in ceramica e protesi mobili personalizzate su misura: estetica, comfort e durata nel tempo.</p>
+          </article>
+
+          <!-- 5 Ortodonzia -->
+          <article class="service-card reveal reveal-delay-4" aria-label="Ortodonzia">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="9" width="18" height="6" rx="2"/>
+                <line x1="7"  y1="9" x2="7"  y2="15"/>
+                <line x1="12" y1="9" x2="12" y2="15"/>
+                <line x1="17" y1="9" x2="17" y2="15"/>
+                <path d="M3 12 Q1 12 1 14 Q1 16 3 16"/>
+                <path d="M21 12 Q23 12 23 14 Q23 16 21 16"/>
+              </svg>
+            </div>
+            <h3>Ortodonzia</h3>
+            <p>Apparecchi fissi, rimovibili e allineatori trasparenti per correggere l'occlusione e il sorriso ad ogni età.</p>
+          </article>
+
+          <!-- 6 Pedodonzia -->
+          <article class="service-card reveal reveal-delay-5" aria-label="Pedodonzia">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M8.5 9.5 Q12 13 15.5 9.5" fill="none" stroke-width="1.6"/>
+                <path d="M8 15 C6 16 4.5 17.5 4 19 C3.5 20.5 4.5 21 6 21 L18 21 C19.5 21 20.5 20.5 20 19 C19.5 17.5 18 16 16 15"/>
+              </svg>
+            </div>
+            <h3>Pedodonzia</h3>
+            <p>Cure odontoiatriche dedicate ai più piccoli: un ambiente accogliente e un approccio dolce per bambini sereni e sicuri.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ╔══════════════════════════════════╗ -->
+    <!-- ║           TECNOLOGIA           ║ -->
+    <!-- ╚══════════════════════════════════╝ -->
+    <section id="tecnologia" aria-label="Tecnologia e diagnostica digitale">
+      <div class="container">
+        <div class="tech-inner">
+
+          <!-- Left: text + equipment list -->
+          <div class="tech-text">
+            <p class="section-label reveal">Diagnostica digitale</p>
+            <h2 class="section-heading reveal reveal-delay-1">
+              Tecnologia<br />
+              <em style="font-style:italic;color:var(--accent);">al tuo servizio.</em>
+            </h2>
+            <p class="tech-body reveal reveal-delay-2">
+              Il Bruno Dental Center è dotato di moderne apparecchiature digitali che permettono
+              di eseguire tutti gli esami radiografici necessari all'odontoiatria contemporanea,
+              con la massima precisione diagnostica e il minor dosaggio possibile di radiazioni.
+            </p>
+
+            <div class="tech-equipment reveal reveal-delay-3">
+
+              <div class="tech-item">
+                <div class="tech-item-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="5" y="3" width="14" height="18" rx="2"/>
+                    <line x1="9" y1="8" x2="15" y2="8"/>
+                    <line x1="9" y1="12" x2="15" y2="12"/>
+                    <line x1="9" y1="16" x2="12" y2="16"/>
+                    <circle cx="7" cy="8" r="0.8" fill="currentColor" stroke="none"/>
+                  </svg>
+                </div>
+                <div class="tech-item-text">
+                  <strong>Rx Endorali Digitali</strong>
+                  <span>Radiografie intraorali istantanee ad altissima risoluzione, con riduzione significativa delle dosi di radiazione rispetto al tradizionale sistema analogico.</span>
+                </div>
+              </div>
+
+              <div class="tech-item">
+                <div class="tech-item-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <ellipse cx="12" cy="12" rx="9" ry="5"/>
+                    <line x1="12" y1="7" x2="12" y2="4"/>
+                    <line x1="12" y1="17" x2="12" y2="20"/>
+                    <path d="M3 12 Q12 8 21 12"/>
+                    <path d="M3 12 Q12 16 21 12" fill="none"/>
+                  </svg>
+                </div>
+                <div class="tech-item-text">
+                  <strong>Ortopantomografia Digitale (OPT)</strong>
+                  <span>Radiografia panoramica dell'intera arcata dentale in un'unica immagine. Essenziale per la valutazione globale dei denti, delle ossa mascellari e delle articolazioni.</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Right: CONE BEAM highlight card -->
+          <div class="reveal reveal-delay-2">
+            <div class="cone-beam-card" aria-label="TAC 3D CONE BEAM">
+              <div class="cone-beam-badge">
+                <span class="dot"></span>
+                Tecnologia esclusiva
+              </div>
+              <h3>TAC 3D<br /><em>CONE BEAM</em></h3>
+              <p>
+                La TAC CONE BEAM è una tecnica radiografica di ultima generazione che fornisce
+                immagini tridimensionali ad alta definizione delle ossa mascellari e dei denti,
+                mediante scansione a <strong style="color:rgba(255,255,255,0.88);">basso dosaggio di raggi X</strong>.
+                Permette una pianificazione chirurgica di precisione impossibile con la radiologia tradizionale.
+              </p>
+              <div class="cone-beam-specs">
+                <span class="cone-beam-spec">Immagini 3D</span>
+                <span class="cone-beam-spec">Basso dosaggio RX</span>
+                <span class="cone-beam-spec">Alta risoluzione</span>
+                <span class="cone-beam-spec">Elementi inclusi</span>
+                <span class="cone-beam-spec">Pianificazione implantare</span>
+              </div>
+              <div class="cone-beam-visual">
+                <div class="scan-rings" aria-hidden="true">
+                  <div class="scan-ring scan-ring-1"></div>
+                  <div class="scan-ring scan-ring-2"></div>
+                  <div class="scan-ring scan-ring-3"></div>
+                  <div class="scan-core"></div>
+                </div>
+                <div class="scan-text">
+                  <strong>Indicazioni principali</strong>
+                  Chirurgia degli elementi inclusi · Implantologia · Valutazione anatomia ossea
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ╔══════════════════════════════════╗ -->
+    <!-- ║           CHI SIAMO             ║ -->
+    <!-- ╚══════════════════════════════════╝ -->
+    <section id="chi-siamo" aria-label="Chi siamo">
+      <div class="container">
+        <div class="about-inner">
+
+          <div class="about-text">
+            <p class="section-label reveal">Il nostro studio</p>
+            <h2 class="section-heading reveal reveal-delay-1">
+              Cura autentica,<br />
+              <em style="font-style:italic; color:var(--accent);">ogni giorno.</em>
+            </h2>
+            <p class="about-body reveal reveal-delay-2">
+              Il Bruno Dental Center è uno studio odontoiatrico all'avanguardia che si avvale
+              di professionisti specializzati nelle varie branche dell'odontoiatria: dalla
+              conservativa all'implantologia, dall'ortodonzia alla pedodonzia. Un team
+              multidisciplinare, un unico punto di riferimento.
+            </p>
+            <p class="about-body reveal reveal-delay-2">
+              Crediamo che ogni paziente meriti cure personalizzate e un ascolto autentico.
+              Al Bruno Dental Center non sei un numero: sei una persona, con la tua storia
+              e il tuo sorriso unico. Ti accompagniamo con trasparenza ad ogni passo.
+            </p>
+            <div class="about-values reveal reveal-delay-3">
+              <div class="about-value">
+                <div class="about-value-dot"></div>
+                <p><strong>Team multidisciplinare.</strong> Specialisti dedicati per ogni branca dell'odontoiatria, coordinati in un percorso di cura integrato.</p>
+              </div>
+              <div class="about-value">
+                <div class="about-value-dot"></div>
+                <p><strong>Diagnostica digitale avanzata.</strong> Rx endorali, ortopantomografia e TAC 3D CONE BEAM per diagnosi di assoluta precisione.</p>
+              </div>
+              <div class="about-value">
+                <div class="about-value-dot"></div>
+                <p><strong>Risultati duraturi.</strong> Soluzioni cliniche pianificate con cura per garantire comfort ed estetica nel lungo periodo.</p>
+              </div>
+            </div>
+            <div class="about-stat-row reveal reveal-delay-4">
+              <div class="about-stat">
+                <div class="num">+2000</div>
+                <div class="label">Pazienti soddisfatti</div>
+              </div>
+              <div class="about-stat">
+                <div class="num">15+</div>
+                <div class="label">Anni di esperienza</div>
+              </div>
+              <div class="about-stat">
+                <div class="num">98%</div>
+                <div class="label">Tasso di soddisfazione</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="team-cards">
+            <article class="team-card reveal reveal-delay-1" aria-label="Dott.ssa Bruno Maria Pia">
+              <div class="team-avatar" aria-hidden="true">MP</div>
+              <div class="team-info">
+                <h4>Dott.ssa Bruno Maria Pia</h4>
+                <p class="role">Titolare &amp; Odontoiatra</p>
+                <p class="specialty">Implantologia · Estetica Dentale · Chirurgia Orale</p>
+              </div>
+            </article>
+            <article class="team-card reveal reveal-delay-2" aria-label="Staff specialistico">
+              <div class="team-avatar" aria-hidden="true" style="background: linear-gradient(135deg,#5f9db2,#2596be);">DB</div>
+              <div class="team-info">
+                <h4>Dott. XYZ</h4>
+                <p class="role">Ortodontista</p>
+                <p class="specialty">Ortodonzia Invisibile · Allineatori · Pedodonzia</p>
+              </div>
+            </article>
+            <div class="reveal reveal-delay-3" style="background:var(--bg-alt);border-radius:var(--radius);padding:1.6rem;border:1.5px dashed rgba(37,150,190,0.25);">
+              <p style="font-size:0.88rem;color:var(--muted);line-height:1.75;">
+                <strong style="color:var(--accent);font-family:'Playfair Display',serif;display:block;margin-bottom:0.5rem;font-size:1rem;font-style:italic;">"Sorridi, sei bellissimǝ"</strong>
+                Il nostro team lavora con specialisti selezionati per offrirti la massima competenza in ogni ambito dell'odontoiatria.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ╔══════════════════════════════════╗ -->
+    <!-- ║           RECENSIONI            ║ -->
+    <!-- ╚══════════════════════════════════╝ -->
+    <section id="recensioni" aria-label="Recensioni dei pazienti">
+      <div class="container">
+        <div class="section-header centered">
+          <p class="section-label reveal">Parola ai pazienti</p>
+          <h2 class="section-heading reveal reveal-delay-1">Cosa dicono di noi</h2>
+          <p class="section-sub reveal reveal-delay-2">
+            La fiducia dei nostri pazienti è la nostra ricompensa più grande.
+          </p>
+        </div>
+
+        <div class="reviews-grid">
+
+          <article class="review-card reveal" aria-label="Recensione di Giulia M.">
+            <div class="review-quote-mark" aria-hidden="true">"</div>
+            <div class="stars" aria-label="5 stelle su 5">
+              <span class="star"><svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></span>
+              <span class="star"><svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></span>
+              <span class="star"><svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></span>
+              <span class="star"><svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></span>
+              <span class="star"><svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></span>
+            </div>
+            <p class="review-text">
+              "Sono estremamente soddisfatto della mia esperienza presso lo Studio Bruno. La dottoressa è professionale e attenta a ogni esigenza del paziente. L’ambiente è moderno, pulito e rilassante, cosa non da poco quando si parla di cure dentistiche."
+            </p>
+            <div class="review-author">
+              <div class="review-initials" aria-hidden="true">GM</div>
+              <div>
+                <div class="review-name">Marco Torre.</div>
+                <div class="review-date">Gennaio 2026</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card reveal reveal-delay-1" aria-label="Recensione di Marco R.">
+            <div class="review-quote-mark" aria-hidden="true">"</div>
+            <div class="stars" aria-label="5 stelle su 5">
+              <span class="star"><svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></span>
+              <span class="star"><svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></span>
+              <span class="star"><svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></span>
+              <span class="star"><svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></span>
+              <span class="star"><svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></span>
+            </div>
+            <p class="review-text">
+              "La Dottoressa Bruno ha spiegato con chiarezza ogni fase del trattamento, rispondendo a tutte le mie domande con pazienza. Durante le sedute, ha dimostrato grande attenzione ai dettagli, cercando sempre di minimizzare il dolore e assicurandosi che fossi a mio agio. Inoltre, mi ha consigliato con onestà e competenza sui trattamenti più adatti alle mie esigenze."
+            </p>
+            <div class="review-author">
+              <div class="review-initials" aria-hidden="true" style="background:linear-gradient(135deg,#5f9db2,#2596be)">MR</div>
+              <div>
+                <div class="review-name">Andrei Ailenei</div>
+                <div class="review-date">Gennaio 2025</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card reveal reveal-delay-2" aria-label="Recensione di Chiara V.">
+            <div class="review-quote-mark" aria-hidden="true">"</div>
+            <div class="stars" aria-label="5 stelle su 5">
+              <span class="star"><svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></span>
+              <span class="star"><svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></span>
+              <span class="star"><svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></span>
+              <span class="star"><svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></span>
+              <span class="star"><svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></span>
+            </div>
+            <p class="review-text">
+              "Pazienza, professionalità, gentilezza, pulizia, disponibilità e amore per il proprio lavoro sono i loro punti di forza, ECCEZIONALI in tutto. Venivo da esperienze traumatiche ma ad oggi, dopo aver scoperto questo studio, posso dire con certezza che andare dal dentista è una passeggiata"
+            </p>
+            <div class="review-author">
+              <div class="review-initials" aria-hidden="true" style="background:linear-gradient(135deg,#2596be,#a8d4e3)">CV</div>
+              <div>
+                <div class="review-name">Chiara Paolino</div>
+                <div class="review-date">Marzo 2025</div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ╔══════════════════════════════════╗ -->
+    <!-- ║         CONTATTI & MAP          ║ -->
+    <!-- ╚══════════════════════════════════╝ -->
+    <section id="contatti" aria-label="Contatti e come trovarci">
+      <div class="container">
+        <div class="contact-inner">
+
+          <div class="contact-info">
+            <p class="section-label reveal">Vieni a trovarci</p>
+            <h2 class="section-heading reveal reveal-delay-1">Siamo qui<br />per te.</h2>
+            <p class="contact-desc reveal reveal-delay-2">
+              Hai domande o vuoi fissare un appuntamento? Contattaci telefonicamente,
+              su WhatsApp, o vieni direttamente in studio.
+            </p>
+            <div class="contact-items reveal reveal-delay-3">
+              <div class="contact-item">
+                <div class="contact-item-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.59 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.08 6.08l1.27-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div class="contact-item-text">
+                  <div class="label">Telefono</div>
+                  <div class="value">0828 199 4355</div>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div class="contact-item-text">
+                  <div class="label">Indirizzo</div>
+                  <div class="value">Via Italia '61, 177 84047 Capaccio Scalo SA</div>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div class="contact-item-text">
+                  <div class="label">Orari</div>
+                  <div class="value">Lun–Ven &nbsp;9:00–19:30</div>
+                  <div class="value">Sab &nbsp;14:30–19:30</div>
+                </div>
+              </div>
+            </div>
+            <div class="contact-ctas reveal reveal-delay-4">
+              <a href="tel:+390828199355" class="btn-primary" aria-label="Chiama ora">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.59 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.08 6.08l1.27-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                Chiama ora
+              </a>
+              <a href="https://wa.me/390828199355" target="_blank" rel="noopener noreferrer" class="btn-whatsapp" aria-label="Contattaci su WhatsApp">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                WhatsApp
+              </a>
+              <a href="https://www.google.com/search?client=opera&q=bruno+dental&sourceid=opera&ie=UTF-8&oe=UTF-8" target="_blank" rel="noopener noreferrer" class="btn-outline" aria-label="Ottieni indicazioni stradali">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Indicazioni
+              </a>
+            </div>
+          </div>
+
+          <!-- Styled map placeholder -->
+          <a href="https://www.google.com/search?client=opera&q=bruno+dental&sourceid=opera&ie=UTF-8&oe=UTF-8" target="_blank" rel="noopener noreferrer" class="map-placeholder reveal reveal-delay-1" aria-label="Apri posizione su Google Maps">
+            <div class="map-pin-wrap">
+              <div class="map-pin-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+            </div>
+            <div class="map-address">
+              <strong>Bruno Dental Center</strong>
+              <p>Via Italia '61, 177<br />84047 Capaccio Scalo SA</p>
+              <span style="display:inline-flex;align-items:center;gap:0.35rem;margin-top:0.7rem;font-size:0.78rem;font-weight:600;color:var(--accent);">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                Apri in Maps
+              </span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ╔══════════════════════════════════╗ -->
+  <!-- ║             FOOTER              ║ -->
+  <!-- ╚══════════════════════════════════╝ -->
+  <footer aria-label="Footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="logo">BRUNO DENTAL CENTER</div>
+        <div class="tagline">Sorridi, sei bellissimǝ</div>
+        <p>Studio odontoiatrico della Dott.ssa Bruno Maria Pia.<br />
+           Cure dentali di qualità in un ambiente Moderno e professionale.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Servizi</h5>
+        <ul role="list">
+          <li><a href="#servizi">Conservativa ed Estetica</a></li>
+          <li><a href="#servizi">Endodonzia</a></li>
+          <li><a href="#servizi">Chirurgia Orale &amp; Implantologia</a></li>
+          <li><a href="#servizi">Protesi Fissa e Mobile</a></li>
+          <li><a href="#servizi">Ortodonzia</a></li>
+          <li><a href="#servizi">Pedodonzia</a></li>
+          <li><a href="#tecnologia">TAC 3D CONE BEAM</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contatti</h5>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.59 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.08 6.08l1.27-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          0828 199 4355
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+           Via Italia '61, 177, 84047 Capaccio Scalo SA
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Lun–Ven · 9:00–19:30 <br> 
+          Sab · 14:30–19:30
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Bruno Dental Center. Tutti i diritti riservati.</p>
+      <div style="display:flex;gap:1.4rem;">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ── NAVBAR: transparent → white on scroll ─────────────────── */
+    const navbar = document.getElementById('navbar');
+    function handleScroll() {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    /* ── HAMBURGER MENU ─────────────────────────────────────────── */
+    const hamburger   = document.getElementById('hamburger');
+    const mobileMenu  = document.getElementById('mobile-menu');
+    hamburger.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    /* ── SMOOTH SCROLL (anchor links) ──────────────────────────── */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top, behavior: 'smooth' });
+      });
+    });
+
+    /* ── INTERSECTION OBSERVER: scroll-reveal ───────────────────── */
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
